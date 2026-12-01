@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Admin · VetCare</title>
+    <link rel="icon" type="image/webp" href="img/logo.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/admin.css" />
+    <script defer src="js/pets-extra.js"></script>
+    <script defer src="js/admin.js"></script>
+  </head>
+  <body>
+    <header class="adm-header">
+      <div class="adm-bar">
+        <a class="adm-brand" href="admin.html" aria-label="VetCare Admin">
+          <img src="img/logo.webp" alt="" />
+          <span>VetCare</span>
+        </a>
+        <label class="adm-search">
+          <input id="busca" type="search" placeholder="Buscar animal..." aria-label="Buscar animal" />
+          <span aria-hidden="true">⌕</span>
+        </label>
+        <nav class="adm-actions" aria-label="Atalhos">
+          <span class="adm-link atual">Admin</span>
+          <a class="adm-link" href="index.html#pets">Ver site</a>
+          <a class="adm-link" href="index.html">Sair</a>
+        </nav>
+      </div>
+      <nav class="adm-sub" aria-label="Seções do painel">
+        <button type="button" class="atual" data-visao="animais">Animais</button>
+        <button type="button" data-visao="interessados">Interessados <span class="adm-badge" id="interessados-novos" hidden>0</span></button>
+        <span class="adm-chip">Painel administrativo</span>
+      </nav>
+    </header>
+
+    <main class="adm-main">
+      <section class="adm-panel" id="visao-animais" aria-labelledby="titulo">
+        <div class="adm-head">
+          <h1 id="titulo">Animais</h1>
+          <button class="adm-btn" id="novo-pet" type="button">+ Novo animal</button>
+        </div>
+
+        <div class="adm-toolbar">
+          <div class="adm-tabs" role="tablist" aria-label="Filtrar por situação" id="abas">
+            <button role="tab" class="ativo" data-status="todos">Todos</button>
+            <button role="tab" data-status="disponivel">Disponíveis</button>
+            <button role="tab" data-status="processo">Em processo</button>
+            <button role="tab" data-status="adotado">Adotados</button>
+            <button role="tab" data-status="inativo">Inativos</button>
+          </div>
+          <span class="adm-count" id="contagem" aria-live="polite">0 animais</span>
+        </div>
+
+        <div class="adm-table-wrap">
+          <table class="adm-table">
+            <thead>
+              <tr>
+                <th class="col-foto"><span class="somente-leitor">Foto</span></th>
+                <th>Nome</th>
+                <th>Espécie</th>
+                <th>Idade</th>
+                <th>Porte</th>
+                <th>Status</th>
+                <th class="col-acoes"><span class="somente-leitor">Ações</span></th>
+              </tr>
+            </thead>
+            <tbody id="linhas"></tbody>
+          </table>
+          <p class="adm-empty" id="vazio" hidden>Nenhum animal encontrado.</p>
+        </div>
+      </section>
+
+      <section class="adm-panel" id="visao-interessados" aria-labelledby="titulo-interessados" hidden>
+        <div class="adm-head">
+          <h1 id="titulo-interessados">Interessados</h1>
+          <span class="adm-count" id="contagem-interessados" aria-live="polite">0 pedidos</span>
+        </div>
+        <p class="adm-note">Dados de exemplo: quando o formulário "Quero dar um lar" do site estiver integrado, os pedidos de adoção aparecerão aqui.</p>
+
+        <div class="adm-toolbar">
+          <div class="adm-tabs" role="tablist" aria-label="Filtrar por andamento" id="abas-interessados">
+            <button role="tab" class="ativo" data-status="todos">Todos</button>
+            <button role="tab" data-status="novo">Novos</button>
+            <button role="tab" data-status="contato">Em contato</button>
+            <button role="tab" data-status="visita">Visita agendada</button>
+            <button role="tab" data-status="aprovado">Aprovados</button>
+            <button role="tab" data-status="recusado">Recusados</button>
+          </div>
+        </div>
+
+        <div class="adm-table-wrap">
+          <table class="adm-table interessados">
+            <thead>
+              <tr>
+                <th>Interessado</th>
+                <th>Pet de interesse</th>
+                <th>Telefone</th>
+                <th>Cidade</th>
+                <th>Pedido em</th>
+                <th>Andamento</th>
+                <th class="col-acoes"><span class="somente-leitor">Ações</span></th>
+              </tr>
+            </thead>
+            <tbody id="linhas-interessados"></tbody>
+          </table>
+          <p class="adm-empty" id="interessados-vazio" hidden>Nenhum interessado encontrado.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="adm-footer">
+      <img src="img/logo.webp" alt="" />
+      <strong>VetCare</strong>
+      <p>Painel administrativo · © 2026 VetCare. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Ver -->
+    <dialog id="dialogo-ver" class="adm-dialog" aria-labelledby="nome-ver">
+      <button class="adm-x" data-fechar aria-label="Fechar">×</button>
+      <div id="corpo-ver"></div>
+    </dialog>
+
+    <!-- Criar/editar -->
+    <dialog id="dialogo-formulario" class="adm-dialog" aria-labelledby="titulo-formulario">
+      <button class="adm-x" data-fechar aria-label="Fechar">×</button>
+      <form id="formulario-pet" novalidate>
+        <h2 id="titulo-formulario">Novo animal</h2>
+        <div class="grade">
+          <label>Nome<input name="nome" required minlength="2" /></label>
+          <label>Espécie
+            <select name="especie"><option value="cachorro">Cachorro</option><option value="gato">Gato</option></select>
+          </label>
+          <label>Sexo
+            <select name="sexo"><option>Macho</option><option>Fêmea</option></select>
+          </label>
+          <label>Porte
+            <select name="porte"><option value="pequeno">Pequeno</option><option value="medio">Médio</option><option value="grande">Grande</option></select>
+          </label>
+          <label>Idade
+            <input name="quantidade" type="number" min="0" max="300" required />
+          </label>
+          <label>Unidade
+            <select name="unidade"><option value="anos">anos</option><option value="meses">meses</option></select>
+          </label>
+          <label>Raça<input name="raca" value="Sem raça definida" /></label>
+          <label>Cidade<input name="cidade" value="Botucatu, SP" /></label>
+          <label>Status
+            <select name="status">
+              <option value="disponivel">Disponível</option>
+              <option value="processo">Em processo</option>
+              <option value="adotado">Adotado</option>
+              <option value="inativo">Inativo</option>
+            </select>
+          </label>
+          <label>Foto<input name="foto" type="file" accept="image/*" /></label>
+          <label class="larga">História<textarea name="historia" rows="3"></textarea></label>
+        </div>
+        <p class="adm-error" id="erro-formulario" role="alert" hidden></p>
+        <div class="adm-form-actions">
+          <button class="adm-btn fantasma" type="button" data-fechar>Cancelar</button>
+          <button class="adm-btn" type="submit">Salvar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Detalhes do interessado -->
+    <dialog id="dialogo-interessado" class="adm-dialog" aria-labelledby="nome-interessado">
+      <button class="adm-x" data-fechar aria-label="Fechar">×</button>
+      <div id="corpo-interessado"></div>
+    </dialog>
+
+    <div class="adm-toast" id="aviso" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
