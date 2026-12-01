@@ -17,6 +17,9 @@ public class Pet {
     @Column(nullable = false)
     private String nome;
 
+    @NotBlank(message = "É necessário colocar a idade do animal!")
+    private String idade; // EX: "filhote". "adulto". "idoso"
+
     @NotBlank(message = "A espécie do animal é obrigatória!")
     @Size(min = 2, max = 50, message = "A espécie deve ter entre 2 e 50 caracteres!")
     @Column(nullable = false)
@@ -30,12 +33,15 @@ public class Pet {
     @Column(nullable = false)
     private String status;
 
+    private String foto;
+
     // Construtor vazio (obrigatório do JPA)
     public Pet() {
     }
 
-    public Pet(String nome, String especie, String raca, String porte, String status) {
+    public Pet(String nome, String idade, String especie, String raca, String porte, String status) {
         this.nome = nome;
+        this.idade = idade;
         this.especie = especie;
         this.raca = raca;
         this.porte = porte;
@@ -59,6 +65,10 @@ public class Pet {
         this.nome = nome;
     }
 
+    public String getIdade() { return idade; }
+
+    public void setIdade(String idade) { this.idade = idade; }
+
     public String getEspecie() {
         return especie;
     }
@@ -66,6 +76,7 @@ public class Pet {
     public void setEspecie(String especie) {
         this.especie = especie;
     }
+
     public String getRaca() {
         return raca;
     }
@@ -82,11 +93,13 @@ public class Pet {
         this.porte = porte;
     }
 
-    public String getStatus() {
-        return status;
-    }
+    public String getStatus() {return status;}
 
     public void setStatus(String status) {
         this.status = status;
     }
+
+    public String getFoto() {return foto; }
+
+    public void setFoto(String foto) { this.foto = foto; }
 }

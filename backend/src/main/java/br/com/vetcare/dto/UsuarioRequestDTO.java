@@ -15,16 +15,19 @@ public class UsuarioRequestDTO {
     private String email;
 
     @NotBlank(message = "A senha é obrigatória")
-    @Size(min = 6, message = "A senha deve ter pelo menos 6 caracteres")
+    @Size(min = 6, message = "O senha deve ter pelo menos 6 caracteres")
     private String senha;
+
+    private String role; // Campo declarado corretamente
 
     // Construtores
     public UsuarioRequestDTO() {}
 
-    public UsuarioRequestDTO(String nome, String email, String senha) {
+    public UsuarioRequestDTO(String nome, String email, String senha, String role) {
         this.nome = nome;
         this.email = email;
         this.senha = senha;
+        this.role = role;
     }
 
     // Getters e Setters
@@ -51,6 +54,12 @@ public class UsuarioRequestDTO {
     public void setSenha(String senha) {
         this.senha = senha;
     }
-}
 
-// Recebe os dados enviados pelo cliente (como no cadastro ou login de um usuario)
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+}
